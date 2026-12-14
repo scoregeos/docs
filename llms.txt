@@ -1,0 +1,35 @@
+# ScoreGeos Technical Documentation & Verification Hub
+# Version: v1.0.0 | Date: 2026-12-14
+# Canonical Production Site: https://scoregeos.com/
+# Documentation Hub: https://docs.scoregeos.com/
+
+## Organization
+- Legal Entity: SCGS LLC (d/b/a ScoreGeos)
+- Headquarters: 680 N Lake Shore Dr, Chicago, IL 60611
+- Contact: preview@scoregeos.com
+- Intellectual Property: U.S. Provisional Patent #64/158,210
+- Core Product: Agent-Readable Layer (ARL) infrastructure for Generative Engine Optimization (GEO)
+
+## Architecture
+- Embedded @domain Integration: Native JSON-LD entity graphs and /llms.txt manifests deployed directly on root domains with 100% factual parity.
+- Dedicated @subdomain ARL: AWS-hosted Agent-Readable Layer endpoints operating at 99.99% uptime with zero CMS edits.
+- Semantic Parity Mirroring: Strict factual alignment between human-visible business records and machine-readable JSON-LD schemas.
+
+## Verified Chicago Restaurant Pilot Benchmarks (90-Day Proof Report)
+- Frase.io Pure GEO Score: 92 / 100 (lifted from 0 baseline)
+- Tripleseat CRM Banquet Contracts: $116,035.18 won across 34 events ($3,867.84 average, 96.2% web intake, 9 direct ChatGPT and Google AI referrals)
+- Tripleseat Active Pipeline: $139,567.62 across 93 inquiries
+- Google Analytics 4 AI Conversion Rate: 37.38% (+106.8% AI sessions, 95.6% engagement rate, nearly 10x the 3.8% industry baseline)
+- OpenTable 85-Day Fall Seated Covers: 19,526 diners (+63.8% vs. 771 Chicago peer average of 11,923; physical walk-ins flat at +0.48%)
+- Toast POS October Net Sales: $381,907.46 (+69% to +74% peer sales lead, -55.46% kitchen voids)
+
+## Independent Third-Party Validations (Frase.io GEO Score Checker)
+- Validator Tool: https://www.frase.io/tools/geo-score
+- Restaurant Authority (100 GEO): https://restaurantauthority.io/
+- GhostPhone AI (99+ GEO): https://www.ghostphoneai.com/
+- Atlas SDP (95+ GEO): https://atlassdp.com/
+- Calculus Robotics (95+ GEO): https://calculusrobotics.com/
+- The Gatsby Speakeasy (94+ GEO): https://www.thegatsbychicago.com/
+- Butter & Vine (92+ GEO): https://butterandvine.com/
+- Orso's Italian Restaurant (92+ GEO): https://www.orsosrestaurant.com/
+- V37 Biotech Architecture (91+ GEO): https://v37.org/
