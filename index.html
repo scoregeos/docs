@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScoreGeos Docs | Agent-Readable Layer & GEO Verification</title>
+  <meta name="description" content="Technical documentation, Agent-Readable Layer architecture, and third-party Frase.io GEO benchmarks for ScoreGeos (SCGS LLC)." />
+  <link rel="canonical" href="https://docs.scoregeos.com/" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --black: #000000;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: var(--black);
+      color: #ffffff;
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: #ffffff; }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--black);
+    }
+    .btn-primary {
+      background: var(--black);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--black);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .metric-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .metric-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -0.02em;
+    }
+    .metric-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--black);
+      margin: 40px 0 16px;
+      letter-spacing: -0.02em;
+    }
+    details {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      font-weight: 700;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    details[open] summary::after { content: "-"; }
+    .card-body {
+      padding: 0 20px 20px;
+      color: var(--text);
+      font-size: 0.96rem;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .card-body p + p { margin-top: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-weight: 700;
+      color: var(--black);
+      background: var(--surface);
+    }
+    .validation-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .validation-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      background: #ffffff;
+    }
+    .validation-item:hover { border-color: var(--black); }
+    .score-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--black);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      max-width: 960px;
+      margin: 0 auto;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--text); text-decoration: none; font-weight: 600; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://scoregeos.com/#organization",
+        "name": "ScoreGeos",
+        "legalName": "SCGS LLC",
+        "url": "https://scoregeos.com/",
+        "email": "preview@scoregeos.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "680 N Lake Shore Dr",
+          "addressLocality": "Chicago",
+          "addressRegion": "IL",
+          "postalCode": "60611",
+          "addressCountry": "US"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://docs.scoregeos.com/#website",
+        "url": "https://docs.scoregeos.com/",
+        "name": "ScoreGeos Technical Documentation",
+        "publisher": { "@id": "https://scoregeos.com/#organization" },
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14"
+      },
+      {
+        "@type": "Dataset",
+        "name": "ScoreGeos Chicago Restaurant Pilot 90-Day Proof Report",
+        "description": "Reconciled Tripleseat CRM, Google Analytics 4, OpenTable, Toast POS, and Frase.io GEO performance metrics for the Chicago restaurant pilot.",
+        "creator": { "@id": "https://scoregeos.com/#organization" },
+        "url": "https://restaurantauthority.io/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="https://docs.scoregeos.com/">ScoreGeos Docs</a>
+      <nav>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#validations">Validations</a>
+        <a href="https://docs.scoregeos.com/llms.txt">llms.txt</a>
+        <a href="https://scoregeos.com/">Main Site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Technical Specification | v1.0.0</div>
+    <h1>Agent-Readable Layer Infrastructure</h1>
+    <p class="lead">
+      Humans browse visually while AI search agents read mathematically. ScoreGeos resolves the Conversion Paradox by deploying structured JSON-LD entity graphs and /llms.txt manifests alongside existing web design with 100% factual parity.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://scoregeos.com/">Visit ScoreGeos</a>
+      <a class="btn btn-secondary" href="https://www.frase.io/tools/geo-score" target="_blank" rel="noopener">Frase GEO Checker</a>
+      <a class="btn btn-secondary" href="https://docs.scoregeos.com/llms.txt">View llms.txt</a>
+    </div>
+
+    <section id="benchmarks">
+      <h2>Pilot Benchmarks</h2>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Pure GEO Score</div>
+          <div class="metric-value">92 / 100</div>
+          <div class="metric-sub">Up from 0 baseline</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">AI Conversion</div>
+          <div class="metric-value">37.38%</div>
+          <div class="metric-sub">10x industry baseline</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Won Banquets</div>
+          <div class="metric-value">$116,035</div>
+          <div class="metric-sub">34 Tripleseat events</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Seated Covers</div>
+          <div class="metric-value">19,526</div>
+          <div class="metric-sub">+63.8% vs. 771 peers</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Oct Net Sales</div>
+          <div class="metric-value">$381,907</div>
+          <div class="metric-sub">+69% to +74% peer lead</div>
+        </div>
+      </div>
+
+      <details open>
+        <summary>Chicago Pilot Telemetry</summary>
+        <div class="card-body">
+          <p>Reconciled across Tripleseat CRM, Google Analytics 4, OpenTable Business Insights, Toast POS, and Frase.io over the 90-day Chicago restaurant pilot.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>Recorded Performance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Frase.io GEO</td>
+                <td>92 / 100 Pure GEO Score (+92 lift from 0 baseline)</td>
+              </tr>
+              <tr>
+                <td>Tripleseat CRM</td>
+                <td>$116,035.18 won (34 events, 96.2% web intake, 9 direct AI referrals)</td>
+              </tr>
+              <tr>
+                <td>Google Analytics 4</td>
+                <td>37.38% AI conversion rate (+106.8% AI sessions, 95.6% engagement)</td>
+              </tr>
+              <tr>
+                <td>OpenTable</td>
+                <td>19,526 fall covers (+63.8% vs. 11,923 peer average; walk-ins flat at +0.48%)</td>
+              </tr>
+              <tr>
+                <td>Toast POS</td>
+                <td>$381,907.46 October net sales (+69% to +74% vs. peers, -55.46% voids)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="architecture">
+      <h2>System Architecture</h2>
+      <details>
+        <summary>Embedded @domain</summary>
+        <div class="card-body">
+          <p>Deploys native JSON-LD entity graphs and /llms.txt manifests directly on primary root domains. Maintains 100% factual parity between human-visible copy and machine-readable payloads.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Dedicated @subdomain</summary>
+        <div class="card-body">
+          <p>Hosts Dedicated @subdomain ARL endpoints on AWS infrastructure at 99.99% uptime with zero CMS edits. Ideal for enterprise platforms that cannot modify existing front-end templates.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Semantic Parity</summary>
+        <div class="card-body">
+          <p>Protected under U.S. Provisional Patent #64/158,210. Semantic Parity Mirroring enforces strict factual symmetry between visible business records and structured schemas under Google Search Central guidelines.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="validations">
+      <h2>Third-Party Validations</h2>
+      <p class="lead" style="margin-bottom: 16px; font-size: 0.96rem;">
+        Verify any live ScoreGeos deployment independently on the Frase.io Pure GEO Score Checker.
+      </p>
+      <div class="validation-list">
+        <a class="validation-item" href="https://restaurantauthority.io/" target="_blank" rel="noopener">
+          <span>restaurantauthority.io</span>
+          <span class="score-pill">100 GEO</span>
+        </a>
+        <a class="validation-item" href="https://www.ghostphoneai.com/" target="_blank" rel="noopener">
+          <span>ghostphoneai.com</span>
+          <span class="score-pill">99+ GEO</span>
+        </a>
+        <a class="validation-item" href="https://atlassdp.com/" target="_blank" rel="noopener">
+          <span>atlassdp.com</span>
+          <span class="score-pill">95+ GEO</span>
+        </a>
+        <a class="validation-item" href="https://calculusrobotics.com/" target="_blank" rel="noopener">
+          <span>calculusrobotics.com</span>
+          <span class="score-pill">95+ GEO</span>
+        </a>
+        <a class="validation-item" href="https://www.thegatsbychicago.com/" target="_blank" rel="noopener">
+          <span>thegatsbychicago.com</span>
+          <span class="score-pill">94+ GEO</span>
+        </a>
+        <a class="validation-item" href="https://butterandvine.com/" target="_blank" rel="noopener">
+          <span>butterandvine.com</span>
+          <span class="score-pill">92+ GEO</span>
+        </a>
+        <a class="validation-item" href="https://www.orsosrestaurant.com/" target="_blank" rel="noopener">
+          <span>orsosrestaurant.com</span>
+          <span class="score-pill">92+ GEO</span>
+        </a>
+        <a class="validation-item" href="https://v37.org/" target="_blank" rel="noopener">
+          <span>v37.org</span>
+          <span class="score-pill">91+ GEO</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>SCGS LLC (d/b/a ScoreGeos) | 680 N Lake Shore Dr, Chicago, IL 60611 | Patent Pending #64/158,210</span>
+    <span><a href="mailto:preview@scoregeos.com">preview@scoregeos.com</a> | Updated 2026-12-14</span>
+  </footer>
+</body>
+</html>
